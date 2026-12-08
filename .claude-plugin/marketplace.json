@@ -1,0 +1,20 @@
+{
+    "name":  "ai-cha",
+    "owner":  {
+                  "name":  "ai cha"
+              },
+    "metadata":  {
+                     "description":  "ai cha의 Claude Code 플러그인 모음",
+                     "version":  "1.0.0"
+                 },
+    "plugins":  [
+                    {
+                        "name":  "auto-video-edit",
+                        "source":  "./plugins/auto-video-edit",
+                        "description":  "말하는 영상·클립 모음을 자동 편집(무음 자르기, 음성 자막, 단어 팝업, 타이틀·엔딩 카드, 레퍼런스 색감). Windows용.",
+                        "version":  "1.0.0",
+                        "license":  "MIT",
+                        "category":  "media"
+                    }
+                ]
+}

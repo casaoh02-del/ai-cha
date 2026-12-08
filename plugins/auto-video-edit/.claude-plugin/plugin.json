@@ -1,0 +1,20 @@
+{
+    "name":  "auto-video-edit",
+    "version":  "1.0.0",
+    "description":  "Claude Code로 영상을 자동 편집하는 플러그인. 필요한 무료 도구 설치(동의 후), 작업 폴더, 레퍼런스 분석, 폰트·자막 스타일 문답, 말하는 영상(무음 자르기·음성 자막)·클립 모음 자동 편집, 단어 팝업 자막, 타이틀·엔딩 카드, 레퍼런스 색감 맞추기. Windows용.",
+    "author":  {
+                   "name":  "ai cha"
+               },
+    "license":  "MIT",
+    "keywords":  [
+                     "video",
+                     "editing",
+                     "ffmpeg",
+                     "whisper",
+                     "hyperframes",
+                     "subtitles",
+                     "korean",
+                     "영상편집",
+                     "자막"
+                 ]
+}
