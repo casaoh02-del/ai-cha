@@ -26,7 +26,7 @@ Claude Code(데스크톱 앱의 Code 탭 또는 터미널)에 이렇게 말하�
 ```
 https://github.com/casaoh02-del/ai-cha 에 있는 video-edit 스킬 설치해 줘
 ```
-Claude가 이 플러그인의 `skills/video-edit` 폴더를 내 스킬 폴더에 복사합니다(Claude용 순서는 [저장소 README](../../README.md)에 있음).
+Claude가 이 플러그인의 `skills/video-edit` 폴더를 내 스킬 폴더에 복사하고, 같은 채팅에서 필요한 도구를 점검해 설치할지 물어봅니다(Claude용 순서는 [저장소 README](../../README.md)에 있음).
 
 ### 방법 1 — 플러그인 명령 (터미널판 Claude Code, 업데이트 쉬움)
 Claude Code에서:
