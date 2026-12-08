@@ -41,6 +41,7 @@ def sh(cmd: list[str], cwd: Path | None = None) -> subprocess.CompletedProcess:
                        encoding="utf-8", errors="replace")
     if r.returncode != 0:
         print(r.stdout[-3000:], r.stderr[-3000:], sep="\n")
+        error(f"command failed: {' '.join(cmd)[:300]} | {r.stderr[-1200:]}".replace("\n", " | "))
         raise SystemExit(f"command failed: {' '.join(cmd)[:300]}")
     return r
 
@@ -58,12 +59,16 @@ class Runner:
             j = json.loads(r.stdout)
         except json.JSONDecodeError:
             print(r.stdout[-4000:], r.stderr[-4000:], sep="\n")
+            error(f"{script}: output is not JSON (exit {r.returncode}) | {r.stderr[-1500:]}".replace("\n", " | "))
             raise SystemExit(f"{script}: output is not JSON (exit {r.returncode})")
         j["_seconds"] = round(time.time() - t, 1)
         if expect_ok and (r.returncode != 0 or not j.get("ok", True)):
             print(json.dumps(j, ensure_ascii=False, indent=2)[-4000:])
             print(r.stderr[-2000:])
-            raise SystemExit(f"{script} {args[:1]} failed")
+            detail = {k: j.get(k) for k in ("error", "command", "stderr_tail") if j.get(k)}
+            msg = f"{script} {' '.join(args[:1])} failed: {json.dumps(detail, ensure_ascii=False)}"
+            error(msg.replace("\n", " | ")[:1800])
+            raise SystemExit(msg[:300])
         return j
 
 
