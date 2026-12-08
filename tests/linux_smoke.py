@@ -179,8 +179,11 @@ def talking_test(run: Runner, root: Path, model: str) -> None:
     ws = run("make_workspace.py", "--name", "말하는 시험", "--root", str(root))
     proj = Path(ws["project_dir"])
     tmp = proj / "작업기록"
-    sh(["espeak-ng", "-v", "ko", "-s", "150", "-w", str(tmp / "a.wav"), "안녕하세요. 오늘은 리눅스에서 자동 편집을 시험합니다."])
-    sh(["espeak-ng", "-v", "ko", "-s", "150", "-w", str(tmp / "b.wav"), "자막과 무음 자르기가 잘 되는지 확인합니다."])
+    # espeak-ng's Korean voice is hard to understand, so the speech sample is English (Whisper --lang en)
+    sh(["espeak-ng", "-v", "en-us", "-s", "140", "-w", str(tmp / "a.wav"),
+        "Hello everyone. Today we are testing automatic video editing on Linux."])
+    sh(["espeak-ng", "-v", "en-us", "-s", "140", "-w", str(tmp / "b.wav"),
+        "We check that captions and silence cutting work well."])
     sh(["ffmpeg", "-y", "-v", "error", "-i", str(tmp / "a.wav"), "-f", "lavfi", "-t", "2", "-i",
         "anullsrc=r=22050:cl=mono", "-i", str(tmp / "b.wav"), "-filter_complex", "[0:a][1:a][2:a]concat=n=3:v=0:a=1",
         str(tmp / "speech.wav")])
@@ -190,8 +193,12 @@ def talking_test(run: Runner, root: Path, model: str) -> None:
 
     si = run("talking.py", "silence", "--project", str(proj))
     check(si["after_seconds"] < si["before_seconds"], f"silence cut: {si['before_seconds']}s -> {si['after_seconds']}s")
-    tr = run("talking.py", "transcribe", "--project", str(proj), "--model", model)
-    check(tr.get("ok", False), f"whisper ({model}) transcribed in {tr['_seconds']} s")
+    tr = run("talking.py", "transcribe", "--project", str(proj), "--model", model, "--lang", "en")
+    f0 = (tr.get("files") or [{}])[0]
+    words = int(f0.get("words") or 0)
+    text = " ".join(s.get("text", "") for s in f0.get("segments") or [])
+    notice("whisper transcript", f"model {model}, {tr['_seconds']}s, {words} words: {text[:200]}")
+    check(words >= 5, f"whisper ({model}) transcribed {words} words in {tr['_seconds']} s")
     pl = run("talking.py", "plan", "--project", str(proj), "--model", model)
     check(pl["clips"] >= 1 and pl["captions"], f"plan: {pl['clips']} clips, {len(pl['captions'])} captions")
     notice("whisper", f"model {model}, {tr['_seconds']}s; captions: "

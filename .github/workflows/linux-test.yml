@@ -29,7 +29,7 @@ jobs:
       DO_NOT_TRACK: '1'
       HYPERFRAMES_NO_UPDATE_CHECK: '1'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Check environment (before install)
         run: bash "$SKILL/scripts/check_env.sh" | tee env-before.json && python3 -m json.tool env-before.json > /dev/null
