@@ -7,14 +7,37 @@
 [![linux-test](https://github.com/casaoh02-del/ai-cha/actions/workflows/linux-test.yml/badge.svg)](https://github.com/casaoh02-del/ai-cha/actions/workflows/linux-test.yml) — 올릴 때마다 Ubuntu 22.04·24.04에서 설치 → 편집 → 결과 확인을 자동으로 돌립니다.
 
 ## 설치
-Claude Code에서:
+
+### 방법 A — 링크로 설치 (Claude 데스크톱 앱 포함, 가장 쉬움)
+Claude Code(데스크톱 앱의 Code 탭 또는 터미널)에 이렇게 말하세요.
+```
+https://github.com/casaoh02-del/ai-cha 에 있는 video-edit 스킬 설치해 줘
+```
+설치가 끝나면 **새 대화**를 열고 "영상 편집 세팅해 줘"라고 말하면 됩니다.
+
+### 방법 B — 플러그인 명령 (터미널판 Claude Code)
 ```
 /plugin marketplace add casaoh02-del/ai-cha
 /plugin install auto-video-edit@ai-cha
 ```
-설치 뒤 "영상 편집 세팅해 줘"라고 말하세요. 자세한 내용은 [플러그인 설명](plugins/auto-video-edit/README.md)을 보세요.
+데스크톱 앱에서는 `/plugin` 명령 창이 뜨지 않으니 방법 A를 쓰세요.
 
-zip 파일로 받으셨다면 플러그인 설명의 "방법 2"를 따르세요.
+### 방법 C — zip 파일
+zip으로 받으셨다면 압축을 풀고 Windows는 `설치.cmd`, 리눅스는 `bash install.sh`를 실행하세요. 자세한 내용은 [플러그인 설명](plugins/auto-video-edit/README.md)을 보세요.
+
+<details>
+<summary>Claude에게: 링크로 설치를 요청받았을 때 할 일</summary>
+
+이 저장소는 플러그인 구조라 스킬이 한 단계 깊이 있습니다. 설치할 폴더는 **`plugins/auto-video-edit/skills/video-edit`** 하나이고, 그 안에 스크립트까지 모두 들어 있습니다.
+
+1. 설치 내용(아래 위치에 스킬 폴더 하나 복사, 약 0.3MB)을 사용자에게 알리고 진행한다.
+2. 저장소를 임시 폴더에 받는다: `git clone --depth 1 https://github.com/casaoh02-del/ai-cha.git <임시폴더>` (git이 없으면 `https://github.com/casaoh02-del/ai-cha/archive/refs/heads/main.zip`을 받아 푼다)
+3. `<임시폴더>/plugins/auto-video-edit/skills/video-edit` 폴더를 사용자 스킬 폴더에 `video-edit`라는 이름으로 복사한다. 이미 있으면 새 것으로 바꾼다.
+   - Windows: `%USERPROFILE%\.claude\skills\video-edit` (AppData가 아님)
+   - Linux/macOS: `~/.claude/skills/video-edit`
+4. 복사된 위치에 `SKILL.md`와 `scripts\`가 있는지 확인하고 임시 폴더를 지운다.
+5. "새 대화를 열고 '영상 편집 세팅해 줘'라고 말하세요"라고 안내한다. 도구 설치(FFmpeg 등)는 그 스킬이 동의를 받고 진행하므로 여기서 하지 않는다.
+</details>
 
 ## License
 MIT — see [LICENSE](LICENSE). Third-party tools and fonts keep their own licenses ([THIRD_PARTY.md](plugins/auto-video-edit/THIRD_PARTY.md)).
