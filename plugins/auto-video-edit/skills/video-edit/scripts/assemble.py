@@ -317,9 +317,10 @@ def main() -> int:
     if meas:
         agraph += (f";[mix]loudnorm=I={target}:TP={tp}:LRA=11:measured_I={meas['input_i']}:measured_TP={meas['input_tp']}"
                    f":measured_LRA={meas['input_lra']}:measured_thresh={meas['input_thresh']}:offset={meas['target_offset']}"
-                   f":linear=true,aresample=48000[outa]")
+                   f":linear=true,{AUDIO_FMT}[outa]")
     else:
-        agraph += ";[mix]anull[outa]"
+        # explicit stereo layout: ffmpeg 4.x (Ubuntu 22.04) cannot pick one for the AAC encoder on its own
+        agraph += f";[mix]{AUDIO_FMT}[outa]"
         warnings.append("소리가 거의 없어 음량 맞춤을 건너뛰었습니다.")
 
     # 3) captions + font check
