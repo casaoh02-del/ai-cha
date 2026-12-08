@@ -1,0 +1,30 @@
+auto-video-edit 1.1.0 — Claude Code 영상 자동 편집 스킬 (Windows · 리눅스)
+
+[설치 - Windows]
+1. 이 zip의 압축을 모두 풉니다.
+2. 설치.cmd 를 두 번 누릅니다.
+   → %USERPROFILE%\.claude\skills\video-edit 에 복사됩니다.
+   (직접 하려면 video-edit 폴더를 그 위치에 그대로 복사해도 됩니다.)
+
+[설치 - 리눅스]
+1. 이 zip의 압축을 모두 풉니다.
+2. 압축 푼 폴더에서 터미널을 열고:  bash install.sh
+   → ~/.claude/skills/video-edit 에 복사됩니다.
+
+[그다음]
+Claude Code(터미널 또는 Claude 데스크톱 앱의 Code 탭)를 다시 열고 "영상 편집 세팅해 줘"라고 말합니다.
+필요한 무료 도구(FFmpeg·Python·폰트 등)는 물어본 뒤 설치합니다.
+리눅스에서 ffmpeg·python을 새로 깔 때는 sudo 비밀번호를 물을 수 있습니다.
+
+[업데이트]
+새 zip으로 같은 방법을 다시 하면 됩니다. 작업 폴더와 설정은 지워지지 않습니다.
+
+[지우기]
+Windows: %USERPROFILE%\.claude\skills\video-edit 폴더를 지웁니다. 공용 데이터(폰트·설정)는 %USERPROFILE%\.auto-video-edit
+리눅스:  ~/.claude/skills/video-edit 폴더를 지웁니다. 공용 데이터(폰트·설정·Node·Whisper)는 ~/.auto-video-edit,
+         등록된 폰트는 ~/.local/share/fonts/auto-video-edit
+
+[주의]
+- Windows 스마트스크린이 설치.cmd를 막으면 "추가 정보 → 실행"을 누르거나, 직접 복사를 쓰세요.
+- 배경음·폰트·레퍼런스 영상의 사용 권리는 직접 확인해 주세요.
+- 라이선스: MIT (video-edit/LICENSE), 함께 쓰는 도구는 video-edit/THIRD_PARTY.md

@@ -29,14 +29,14 @@ AI 생성 클립·짧은 촬영본을 이어 붙이고 카피 자막·배경음�
 | 클립 변환 | 사용 구간만 잘라 출력 크기·30fps·yuv420p로 맞춤(fill = 가운데 기준 잘라 채움, pad = 검은 띠, blur = 흐린 같은 화면을 뒤에 깔기). 소리 48kHz 스테레오, 소리 없는 클립엔 무음 트랙 |
 | 잇기 | 하드컷 = concat, 크로스페이드 = xfade(화면) + acrossfade(소리), 기본 0.3초 |
 | 자막 | 계획의 카피 → ASS 파일(`작업기록\vNN\captions.ass`) → subtitles 필터. 크로스페이드 구간에서는 앞뒤 자막이 겹치지 않게 반씩 나눔 |
-| 폰트 확인 | 렌더 전에 한 장면을 그려 실제 쓰인 폰트를 확인. 없으면 맑은 고딕으로 바꾸고 `font.fallback_to`에 기록 |
+| 폰트 확인 | 렌더 전에 한 장면을 그려 실제 쓰인 폰트를 확인. 없으면 대체 폰트(Windows 맑은 고딕, 리눅스 Noto Sans KR)로 바꾸고 `font.fallback_to`에 기록 |
 | 배경음 | 반복 재생으로 길이 맞춤 → 0.4초 페이드인, 끝 1.5초 페이드아웃 → 클립 소리와 섞기(normalize=0) |
 | 음량 | loudnorm 2회 측정 방식으로 -14 LUFS, 피크 -2 dB 목표(AAC 인코딩 뒤 -1.5 dB 아래). 소리가 거의 없으면 건너뜀 |
 | 내보내기 | `완성본\<프로젝트>_vNN.mp4` — H.264 CRF 18 yuv420p 30fps, AAC 192k 48kHz, faststart |
 | 기록 | `작업기록\vNN\`: edit_plan.json(그때 계획), captions.ass, render.log, result.json, 검수 이미지 |
 
 ## 결과 JSON에서 볼 것
-- `font.check.status`: `ok` / `fallback`(→ 맑은 고딕으로 바꿈, 안내 필수) / `unverified`(PC 설치 폰트 이름이 달라 확인만 못 함)
+- `font.check.status`: `ok` / `fallback`(→ 대체 폰트로 바꿈, 안내 필수) / `unverified`(PC 설치 폰트 이름이 달라 확인만 못 함)
 - `warnings`: 비율 맞춤, 지원 예정 기능(레퍼런스 자막 스타일), 음량 맞춤 생략 등. 모두 사용자에게 알린다.
 - `cards`: 타이틀·엔딩 카드의 방식(`overlay`·`card`)과 화면에 나오는 시각(`at`). 카드 파일은 `작업기록\_cards\`에 남고, 문구·크기·폰트가 같으면 다시 렌더하지 않는다.
 - `review`: 콘택트시트·대표 장면 3장·측정 음량

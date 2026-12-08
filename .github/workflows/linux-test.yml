@@ -1,0 +1,61 @@
+name: linux-test
+
+# Installs auto-video-edit's tools on a clean Ubuntu the way a user would (install_linux.sh),
+# then edits generated test videos with the plugin scripts and checks the results.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'plugins/**'
+      - 'tests/**'
+      - 'dist/**'
+      - '.github/workflows/linux-test.yml'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ubuntu:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      SKILL: plugins/auto-video-edit/skills/video-edit
+      DO_NOT_TRACK: '1'
+      HYPERFRAMES_NO_UPDATE_CHECK: '1'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check environment (before install)
+        run: bash "$SKILL/scripts/check_env.sh" | tee env-before.json && python3 -m json.tool env-before.json > /dev/null
+
+      - name: Install (dry run)
+        run: bash "$SKILL/scripts/install_linux.sh" --items ffmpeg,python,node,fonts,ytdlp,hyperframes,whisper --dry-run
+
+      - name: Install
+        run: bash "$SKILL/scripts/install_linux.sh" --items ffmpeg,python,node,fonts,ytdlp,hyperframes,whisper
+
+      - name: Check environment (after install)
+        run: |
+          bash "$SKILL/scripts/check_env.sh" > env.json
+          python3 tests/assert_env.py env.json
+
+      - name: Test tools (espeak-ng for a speech sample)
+        run: sudo apt-get install -y -qq espeak-ng > /dev/null
+
+      - name: Smoke test (clips, cards, fonts, reference colour, talking head)
+        run: python3 tests/linux_smoke.py --skill "$SKILL" --env env.json --whisper-model base
+
+      - name: Install the skill zip layout (install.sh)
+        run: |
+          mkdir -p /tmp/zip/video-edit
+          cp -R "$SKILL"/. /tmp/zip/video-edit/
+          cp dist/skill-zip/install.sh /tmp/zip/install.sh
+          HOME=/tmp/fakehome bash /tmp/zip/install.sh
+          test -f /tmp/fakehome/.claude/skills/video-edit/SKILL.md
+          test -f /tmp/fakehome/.claude/skills/video-edit/scripts/install_linux.sh

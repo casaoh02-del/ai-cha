@@ -1,0 +1,20 @@
+auto-video-edit 1.1.0 — Claude Code 플러그인 (Windows · 리눅스)
+
+[설치]
+1. 이 zip의 압축을 원하는 곳에 풉니다(예: C:\Claude플러그인\ 또는 ~/claude-plugins/). 설치 뒤에도 그 폴더는 지우지 마세요.
+2. Claude Code에서 아래 두 줄을 차례로 입력합니다(경로는 압축 푼 곳의 ai-cha 폴더).
+   Windows: /plugin marketplace add C:\Claude플러그인\auto-video-edit_v1.1.0_플러그인\ai-cha
+   리눅스:  /plugin marketplace add ~/claude-plugins/auto-video-edit_v1.1.0_플러그인/ai-cha
+   그다음:  /plugin install auto-video-edit@ai-cha
+3. "영상 편집 세팅해 줘"라고 말합니다.
+
+[GitHub에서 바로 받기 (업데이트 쉬움)]
+   /plugin marketplace add casaoh02-del/ai-cha
+   /plugin install auto-video-edit@ai-cha
+
+[더 간단하게]
+플러그인 명령이 어렵다면 '스킬 zip'(auto-video-edit_v1.1.0_스킬.zip)을 쓰세요.
+Windows는 설치.cmd, 리눅스는 bash install.sh 한 번이면 됩니다.
+
+[라이선스]
+MIT (ai-cha/LICENSE), 함께 쓰는 도구는 ai-cha/plugins/auto-video-edit/THIRD_PARTY.md

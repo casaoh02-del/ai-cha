@@ -20,7 +20,12 @@ SIZE_MULT = {"S": 0.85, "M": 1.0, "L": 1.2}
 DEFAULT_ACCENT = "#FFD400"
 SINGLE_WEIGHT = {"black han sans", "do hyeon", "pretendard extrabold", "pretendard semibold", "malgun gothic"}
 FALLBACK_NAMES = {"malgungothic", "malgungothicbold", "arialmt", "arial-boldmt", "segoeui", "segoeui-bold",
-                  "dejavusans", "dejavusans-bold", "microsoftsansserif"}
+                  "microsoftsansserif",
+                  # Linux (fontconfig) defaults
+                  "dejavusans", "dejavusansbold", "dejavusans-bold", "liberationsans", "liberationsansbold",
+                  "liberationsans-bold", "freesans", "freesansbold", "notosans", "notosansregular", "notosansbold",
+                  "notosanscjkkrregular", "notosanscjkkrbold", "notosanscjkscregular", "droidsansfallback",
+                  "droidsansfallbackfull", "unbatang", "ubuntu", "ubuntuplain", "cantarell", "cantarellregular"}
 
 
 # ---------------------------------------------------------------- font names

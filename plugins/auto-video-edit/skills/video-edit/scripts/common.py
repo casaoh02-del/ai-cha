@@ -22,6 +22,13 @@ ASPECTS = {
 }
 
 os.environ.setdefault("DO_NOT_TRACK", "1")
+IS_WINDOWS = os.name == "nt"
+
+if not IS_WINDOWS:
+    # install_linux.sh puts node/npx and yt-dlp in ~/.local/bin, which a non-login shell may not have on PATH
+    _local_bin = str(Path.home() / ".local" / "bin")
+    if Path(_local_bin).is_dir() and _local_bin not in os.environ.get("PATH", "").split(os.pathsep):
+        os.environ["PATH"] = _local_bin + os.pathsep + os.environ.get("PATH", "")
 
 
 def out_json(obj) -> None:
@@ -196,4 +203,5 @@ def prepare_fonts(proj: Project) -> Path:
 
 
 def malgun_available() -> bool:
-    return (Path(os.environ.get("WINDIR", r"C:\Windows")) / "Fonts" / "malgun.ttf").exists()
+    """Malgun Gothic is the fallback on Windows; elsewhere the bundled Noto Sans KR is used."""
+    return IS_WINDOWS and (Path(os.environ.get("WINDIR", r"C:\Windows")) / "Fonts" / "malgun.ttf").exists()

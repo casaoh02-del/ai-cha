@@ -3,7 +3,7 @@
 편집을 몰라도 Claude Code에게 "영상 편집해 줘"라고 말하면,
 필요한 무료 도구를 설치하고 → 작업 폴더를 만들고 → 레퍼런스·폰트·자막 스타일을 물어본 뒤 → 영상을 자동으로 편집해 MP4로 내보내고 → 레퍼런스 색감을 따라갈지 물어봅니다.
 
-버전 1.0.0 · MIT 라이선스 · Windows 10/11
+버전 1.1.0 · MIT 라이선스 · Windows 10/11 · 리눅스(Ubuntu 22.04/24.04 자동 시험 통과)
 
 ## 할 수 있는 것
 
@@ -17,7 +17,7 @@
 | 4 | 자동 편집 — 말하는 영상(무음 자르기·Whisper 음성 자막·추임새 빼기) |
 | 5 | 검수(콘택트시트·장면·음량) → 레퍼런스 색감 맞추기(묻고 나서) → 수정 |
 
-자막 스타일: 기본 · 박스형 · 강조형 · 단어 팝업(말하는 단어가 차례로 톡). 고른 폰트가 PC에 없으면 맑은 고딕으로 만들고 알려 줍니다.
+자막 스타일: 기본 · 박스형 · 강조형 · 단어 팝업(말하는 단어가 차례로 톡). 고른 폰트가 PC에 없으면 대체 폰트(Windows 맑은 고딕, 리눅스 Noto Sans KR)로 만들고 알려 줍니다.
 
 ## 설치
 
@@ -29,19 +29,27 @@ Claude Code에서:
 ```
 
 ### 방법 2 — 받은 zip 파일로
-- **스킬 zip**(`auto-video-edit_v1.0.0_스킬.zip`): 압축을 풀고 `설치.cmd`를 두 번 누르면 `%USERPROFILE%\.claude\skills\video-edit\`에 복사됩니다. Claude Code를 다시 열면 끝.
-- **플러그인 zip**(`auto-video-edit_v1.0.0_플러그인.zip`): 원하는 곳에 압축을 풀고 Claude Code에서
+- **스킬 zip**(`auto-video-edit_v1.1.0_스킬.zip`): 압축을 풀고
+  - Windows: `설치.cmd`를 두 번 누르면 `%USERPROFILE%\.claude\skills\video-edit\`에 복사됩니다.
+  - 리눅스: 압축 푼 폴더에서 `bash install.sh` → `~/.claude/skills/video-edit/`에 복사됩니다.
+  - Claude Code를 다시 열면 끝.
+- **플러그인 zip**(`auto-video-edit_v1.1.0_플러그인.zip`): 원하는 곳에 압축을 풀고 Claude Code에서
   ```
   /plugin marketplace add C:\압축푼곳\ai-cha
   /plugin install auto-video-edit@ai-cha
   ```
+  (리눅스는 `/plugin marketplace add ~/압축푼곳/ai-cha`)
 
 설치 뒤 "영상 편집 세팅해 줘"라고 말하면 1단계부터 시작합니다.
 
 ## 요구 사항
-- Windows 10/11 (macOS·Linux는 아직 시험하지 않음)
+- Windows 10/11, 또는 리눅스(x64·arm64)
+  - Ubuntu 22.04·24.04: GitHub 자동 시험으로 설치부터 편집까지 확인
+  - Debian·Fedora·Arch·openSUSE: 설치 스크립트는 맞춰 두었지만 시험 전(Fedora는 RPM Fusion의 ffmpeg 필요)
+  - macOS: 아직 지원하지 않음
 - Claude Code (터미널 CLI 또는 Claude 데스크톱 앱의 Code 탭)
 - 인터넷 연결(도구 설치, 타이틀·엔딩 카드 렌더, 링크 레퍼런스)
+- 리눅스에서 ffmpeg·python·Chrome 라이브러리를 새로 깔 때는 관리자 권한(sudo)이 필요합니다. 나머지(Node·yt-dlp·Whisper·폰트)는 내 계정 폴더에 깔립니다.
 
 아래 도구는 플러그인이 **물어본 뒤** 설치합니다.
 
@@ -56,8 +64,8 @@ Claude Code에서:
 | watch 플러그인 | 링크 레퍼런스 내용 분석 | 링크를 줄 때(직접 설치) |
 
 ## 데이터 위치
-- 공용 데이터(폰트·설치 로그·설정): `%USERPROFILE%\.auto-video-edit\`
-- 작업 폴더 기본 위치: `문서\영상편집\<프로젝트이름>\`
+- 공용 데이터(폰트·설치 로그·설정): Windows `%USERPROFILE%\.auto-video-edit\` / 리눅스 `~/.auto-video-edit/`(Node·Whisper 가상환경도 여기)
+- 작업 폴더 기본 위치: `문서\영상편집\<프로젝트이름>\` (리눅스는 `~/Documents` 또는 데스크톱이 정한 문서 폴더)
 
 ## 개인정보·안전
 - 설치·다운로드는 항상 먼저 보여 주고 동의를 받습니다.

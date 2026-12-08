@@ -10,7 +10,9 @@ then render with assemble.py (--dry-run first).
   writes 작업기록/silence.json. Nothing is cut yet.
 - transcribe: Whisper on the ORIGINAL file, word timestamps, Korean by default.
   Writes 작업기록/transcript_<file>.json (cached per file + model). First run downloads the model
-  (turbo about 1.6 GB, small about 0.5 GB) into %USERPROFILE%\\.cache\\whisper.
+  (turbo about 1.6 GB, small about 0.5 GB) into ~/.cache/whisper (Windows: %USERPROFILE%\\.cache\\whisper).
+  On Linux run this with the Python that has Whisper (check_env: items.python.command, usually
+  ~/.auto-video-edit/venv/bin/python).
 - plan: keep ranges -> clips (same file, several in/out ranges), transcript words -> short captions
   tied to those clips. Fillers are dropped unless --keep-fillers: 음·흠·으·엄 always; 어·그·아·저·에 only when
   isolated (pause after, drawn out, or trailing punctuation) and never with ? or !.

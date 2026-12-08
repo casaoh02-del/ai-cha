@@ -53,6 +53,17 @@ def documents_dir() -> Path:
                 return Path(buf.value)
         except Exception:
             pass
+    else:
+        # Linux desktops may localize it (e.g. ~/문서); xdg-user-dir knows the real one
+        try:
+            import subprocess
+
+            r = subprocess.run(["xdg-user-dir", "DOCUMENTS"], capture_output=True, text=True, timeout=5)
+            p = Path(r.stdout.strip())
+            if r.returncode == 0 and p.is_dir() and p != Path.home():
+                return p
+        except Exception:
+            pass
     return Path.home() / "Documents"
 
 

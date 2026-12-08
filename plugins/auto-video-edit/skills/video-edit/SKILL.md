@@ -8,13 +8,23 @@ description: 영상 자동 편집 — 필요한 무료 도구(FFmpeg·Whisper·H
 편집을 모르는 사람도 쓸 수 있게, 질문은 짧게 하고 선택지와 기본값을 함께 준다. 안내와 질문은 사용자의 언어(기본 한국어)로 한다.
 
 `SKILL_DIR` = 이 SKILL.md가 있는 폴더. 스크립트는 `SKILL_DIR/scripts/`에 있다.
-공용 데이터 폴더 = `%USERPROFILE%\.auto-video-edit\`(폰트·로그·설정). AppData가 아니다(아래 "Windows 함정" 참고).
+공용 데이터 폴더 = 홈 폴더의 `.auto-video-edit`(Windows `%USERPROFILE%\.auto-video-edit\`, 리눅스 `~/.auto-video-edit/`). 폰트·로그·설정이 들어 있다. Windows에서 AppData가 아닌 이유는 `references/setup-windows.md`의 "Windows 함정" 참고.
+
+## 운영체제
+Windows 10/11과 리눅스를 지원한다(macOS는 아직 아님). 먼저 운영체제를 확인한다.
+- 각 문서의 명령은 **Windows 표기**다(`python "SKILL_DIR\scripts\x.py"`).
+- **리눅스에서는** 이렇게 바꿔 실행한다.
+  - `python` 대신 `PY`를 쓴다. `PY`는 `check_env.sh`가 알려 준 `items.python.command`다(보통 `~/.auto-video-edit/venv/bin/python`, 없으면 `python3`).
+  - 경로의 `\`는 `/`로 바꾼다.
+  - 명령은 bash로 실행한다.
+  - 예: `"$PY" "SKILL_DIR/scripts/probe.py" --project "<프로젝트>"`
+- 폰트가 없을 때 쓰는 대체 폰트는 Windows가 **맑은 고딕**, 리눅스가 **Noto Sans KR**(설치 단계에서 받는 무료 폰트)이다. 안내 문구에는 실제 대체 폰트 이름을 쓴다(결과 JSON `font.fallback_to`).
 
 ## 진행 순서
 
 | 단계 | 할 일 | 자세한 방법 | 상태 |
 |---|---|---|---|
-| 1 | 환경 점검·설치 | `references/setup-windows.md` | 사용 가능 |
+| 1 | 환경 점검·설치 | Windows `references/setup-windows.md` / 리눅스 `references/setup-linux.md` | 사용 가능 |
 | 2 | 작업 폴더 | 아래 "2단계" | 사용 가능 |
 | 3-0 | 레퍼런스 확인(폴더 → "더 있나요?" → 링크·파일, 링크 내용은 watch) | `references/reference-analysis.md` | 사용 가능 |
 | 3 | 스타일 문답(비율·자막·폰트·스타일·색·배경음·전환·타이틀/엔딩 카드) + 자막·카드 미리보기 | `references/interview.md` | 사용 가능 |
@@ -55,10 +65,16 @@ description: 영상 자동 편집 — 필요한 무료 도구(FFmpeg·Whisper·H
    ```powershell
    powershell -NoProfile -ExecutionPolicy Bypass -File "SKILL_DIR\scripts\check_env.ps1"
    ```
+   리눅스:
+   ```bash
+   bash "SKILL_DIR/scripts/check_env.sh"
+   ```
    결과 JSON의 `items`를 표로 보여 준다(도구 / 상태 / 버전 / 필요한 것).
 2. `missing`이 비어 있으면 2단계로 간다.
-3. 비어 있지 않으면 `references/setup-windows.md`를 읽고 그 순서대로 동의를 받아 설치한다. **`in_claude_desktop_msix`가 true이면 반드시 그 문서의 "Windows 함정" 방법으로 설치한다.**
-4. 설치 후 점검을 다시 실행해 버전 표를 보여 준다.
+3. 비어 있지 않으면 설치 문서를 읽고 그 순서대로 동의를 받아 설치한다.
+   - Windows: `references/setup-windows.md`. **`in_claude_desktop_msix`가 true이면 반드시 그 문서의 "Windows 함정" 방법으로 설치한다.**
+   - 리눅스: `references/setup-linux.md`. **관리자 권한이 필요한 항목은 `sudo` 값에 따라 실행 방법이 다르다.**
+4. 설치 후 점검을 다시 실행해 버전 표를 보여 준다. 리눅스는 이때 `items.python.command`를 `PY`로 기억한다.
 
 ## 2단계: 작업 폴더
 1. 프로젝트 이름과 위치를 묻는다. 기본 위치는 `문서\영상편집`이고, 지난번 위치가 있으면 그것을 기본값으로 쓴다.
@@ -76,7 +92,7 @@ description: 영상 자동 편집 — 필요한 무료 도구(FFmpeg·Whisper·H
 4. 이미 있는 프로젝트이면 `project.json`을 덮어쓰지 않고, 저장된 설정을 읽어 "지난번 설정으로 진행할까요?"라고 묻는다.
 
 ## 폰트 규칙 (모든 단계 공통)
-- 기본 무료 폰트(OFL)는 설치 단계에서 `%USERPROFILE%\.auto-video-edit\fonts\`에 받는다. 시스템에 설치하지 않고 파일로 쓴다. 부르는 이름·굵기·FFmpeg 옵션은 `references/fonts.md`.
+- 기본 무료 폰트(OFL)는 설치 단계에서 공용 데이터 폴더의 `fonts`에 받는다. Windows는 시스템에 설치하지 않고 파일로 쓴다. 리눅스는 카드 렌더(Chrome)도 찾을 수 있게 `~/.local/share/fonts/auto-video-edit/`에도 등록한다. 부르는 이름·굵기·FFmpeg 옵션은 `references/fonts.md`.
 - 사용자가 폰트를 바꾸고 싶어 하면 분위기에 맞는 3~4개를 추천하고 미리보기로 비교하게 한다. 사용자 폰트는 파일 첨부(`폰트\`) 또는 PC 설치 폰트 이름으로 쓴다.
-- FFmpeg는 없는 폰트를 **오류 없이 다른 폰트로 대체**한다. 렌더 로그(`-v verbose`의 `fontselect:`)로 실제 폰트를 확인한다. 고른 폰트가 없으면 **맑은 고딕으로 진행한 뒤** 이렇게 알린다: "선택하신 ○○ 폰트가 이 PC에 없어서 맑은 고딕으로 바꿔 만들었어요. 원하시면 그 폰트를 설치하시거나 폰트 파일(.ttf/.otf)을 주세요. 그 폰트로 다시 만들어 드릴게요." 파일을 받으면 자막만 다시 렌더한다.
+- FFmpeg는 없는 폰트를 **오류 없이 다른 폰트로 대체**한다. 렌더 로그(`-v verbose`의 `fontselect:`)로 실제 폰트를 확인한다. 고른 폰트가 없으면 **대체 폰트(Windows 맑은 고딕, 리눅스 Noto Sans KR)로 진행한 뒤** 이렇게 알린다(예는 Windows): "선택하신 ○○ 폰트가 이 PC에 없어서 맑은 고딕으로 바꿔 만들었어요. 원하시면 그 폰트를 설치하시거나 폰트 파일(.ttf/.otf)을 주세요. 그 폰트로 다시 만들어 드릴게요." 파일을 받으면 자막만 다시 렌더한다.
 - 사용자 폰트는 상업 이용이 되는지 사용자가 확인하도록 한 줄로 안내한다.
